@@ -1,0 +1,59 @@
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+using namespace std;
+
+int main() {
+    srand(time(0)); // Seed random
+
+    int menu;
+    bool running = true;
+
+    while (running) {
+        cout << "=============================\n";
+        cout << "   RANDOM SYSTEM SIMULATOR   \n";
+        cout << "=============================\n";
+        cout << "1. Random Angka (1 - 100)\n";
+        cout << "2. Random Ore\n";
+        cout << "3. Chance 1 / 3003\n";
+        cout << "4. Keluar\n";
+        cout << "Pilih menu: ";
+        cin >> menu;
+
+        cout << "\n";
+
+        if (menu == 1) {
+            int angka = rand() % 100 + 1;
+            cout << "Angka random: " << angka << endl;
+        }
+        else if (menu == 2) {
+            string ore[3] = {"Demonite", "Darkryte", "Lightite"};
+            int hasil = rand() % 3;
+            cout << "Ore didapat: " << ore[hasil] << endl;
+        }
+        else if (menu == 3) {
+            int roll = rand() % 3003 + 1;
+            cout << "Rolling number: " << roll << endl;
+
+            if (roll == 1) {
+                cout << "🎉 SELAMAT! KAMU DAPAT ORE LANGKA!\n";
+            } else {
+                cout << "❌ Belum beruntung, coba lagi.\n";
+            }
+        }
+        else if (menu == 4) {
+            cout << "Program dihentikan.\n";
+            running = false;
+        }
+        else {
+            cout << "Menu tidak valid!\n";
+        }
+
+        cout << "\nTekan ENTER untuk lanjut...";
+        cin.ignore();
+        cin.get();
+        system("cls"); // ganti ke "clear" kalau Linux
+    }
+
+    return 0;
+}
